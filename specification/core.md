@@ -101,3 +101,8 @@ Both directions remain unverified in software.
 
 0.1 — Initial interpretation and loss reporting proposal. No change to
 existing representations.
+
+2026-12-31 · 0.1 editorial revision 1 (previously 0.1 initial text) —
+[Draft review and loss matrix](../REVIEW.md) for
+[issue #7](https://github.com/jonathanderry/reproductive-health-observations/issues/7).
+No change to exchange meaning or compatibility.
