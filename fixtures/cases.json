@@ -1,0 +1,92 @@
+[
+  {
+    "id": "headache-blank-day",
+    "input": "Monday explicitly no headache. Tuesday unanswered.",
+    "target": "Daily yes or no answers with gaps",
+    "answer": "One answered day and zero affected days.",
+    "outcome": "exact",
+    "loss": [],
+    "reverse": "Monday reads no. Tuesday remains unknown."
+  },
+  {
+    "id": "night-sweat-count",
+    "input": "Two separate night sweat episodes on Wednesday.",
+    "target": "Daily presence flag",
+    "answer": "Two events on one affected day. Send Wednesday as affected once.",
+    "outcome": "partial",
+    "loss": ["Number of episodes"],
+    "reverse": "Wednesday was affected. The episode count is unknown."
+  },
+  {
+    "id": "possible-warmth",
+    "input": "Thursday felt possibly warm, with no confirmed hot flash.",
+    "target": "Definite hot flashes only",
+    "answer": "Omit the observation.",
+    "outcome": "unsupported",
+    "loss": ["Entire uncertain sensation"],
+    "reverse": "No observation returns. Neither presence nor absence of a hot flash is established."
+  },
+  {
+    "id": "mixed-mood-scopes",
+    "input": "Friday was pleasant overall with two distinct anxious moments.",
+    "target": "Daily and momentary labels with repeated moments allowed",
+    "answer": "Keep one pleasant daily reflection and two anxious events separate.",
+    "outcome": "exact",
+    "loss": [],
+    "reverse": "Recover all three Friday entries in their original scopes without averaging."
+  },
+  {
+    "id": "sleep-severity",
+    "input": "Saturday sleep change rated severe on a mild, moderate, severe scale.",
+    "target": "Daily presence flag",
+    "answer": "Record sleep change as present on Saturday.",
+    "outcome": "partial",
+    "loss": ["Severity rating and scale"],
+    "reverse": "Sleep change is present. Severity is unknown."
+  },
+  {
+    "id": "irregular-periods",
+    "input": "On Sunday the writer described their periods as irregular. No bleeding dates supplied.",
+    "target": "Dated period starts only",
+    "answer": "Omit the report. Sunday is the report day, with no known period start.",
+    "outcome": "unsupported",
+    "loss": ["Entire self-report of irregularity and its date"],
+    "reverse": "No start returns. Cycle regularity remains unknown."
+  },
+  {
+    "id": "spotting-only",
+    "input": "Spotting reported for Monday with no onset information.",
+    "target": "Separate daily spotting and period start flags",
+    "answer": "Set only Monday spotting to present.",
+    "outcome": "exact",
+    "loss": [],
+    "reverse": "Recover Monday spotting. Leave period onset unanswered."
+  },
+  {
+    "id": "positive-daily-mood",
+    "input": "Tuesday overall mood was joyful on a joyful, calm, sad scale.",
+    "target": "Daily positive, neutral or negative mood",
+    "answer": "Record a positive daily mood for Tuesday.",
+    "outcome": "partial",
+    "loss": ["Specific joyful label and original scale"],
+    "reverse": "Recover positive daily mood only. Do not infer joy or a momentary event."
+  },
+  {
+    "id": "date-across-zones",
+    "input": "Headache present on 2032-01-01, day precision only. Writer in UTC+14, reader in UTC-10.",
+    "target": "Original calendar date and daily presence independent of reader zone",
+    "answer": "Keep the headache on January 1 even though converting local midnight would move it to December 31.",
+    "outcome": "exact",
+    "loss": [],
+    "reverse": "Recover 2032-01-01 at day precision with headache present and no clock time."
+  },
+  {
+    "id": "missing-severity",
+    "input": "Wednesday cramps present. Optional mild, moderate or severe rating unanswered.",
+    "target": "Daily presence with optional severity on the same scale",
+    "answer": "Record cramps as present and leave severity unset.",
+    "outcome": "exact",
+    "loss": [],
+    "reverse": "Recover Wednesday cramps with unanswered severity. Do not default to mild."
+  }
+]
