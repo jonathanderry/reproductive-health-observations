@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+name: Offline corpus checks
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - run: python3.12 -B -m unittest discover -s checks
+      - run: python3.12 -B checks/validate.py
